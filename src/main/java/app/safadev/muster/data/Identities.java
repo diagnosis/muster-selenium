@@ -1,8 +1,6 @@
 package app.safadev.muster.data;
 
-import app.safadev.muster.api.Types;
-
-import java.util.ArrayList;
+import app.safadev.muster.api.Types.*;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -33,10 +31,10 @@ public class Identities {
         String randPadded = String.format("%3s", randStr).replace(' ', '0');
         return padded+randPadded;
     }
-    public static Types.RegisterInput unique(){
-        Types.Experience[] all = Types.Experience.values();
+    public static RegisterInput unique(){
+        Experience[] all = Experience.values();
         var index = ThreadLocalRandom.current().nextInt(all.length);
-        Types.Experience experience = all[index];
+        Experience experience = all[index];
 
         var adj = pick(ADJ);
         var noun = pick(NOUN);
@@ -45,8 +43,9 @@ public class Identities {
         var name = String.format("%s %s %s", capitalize(adj), capitalize(noun), tag);
         var email = String.format("%s.%s.%s@%s", adj.toLowerCase(), noun.toLowerCase(),tag, HOST);
 
-        return new Types.RegisterInput(name, email, COMMON_PASS, experience);
+        return new RegisterInput(name, email, COMMON_PASS, experience, null, null,  null);
     }
+
     private static String capitalize(String s){
         return s.substring(0,1).toUpperCase()+s.substring(1);
     }
