@@ -6,6 +6,8 @@ import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import app.safadev.muster.api.Types.*;
 
+import java.util.Map;
+
 import static io.restassured.RestAssured.given;
 
 public class AuthApi {
@@ -20,5 +22,22 @@ public class AuthApi {
         return Http.unwrap(resp, new TypeRef<ApiEnvelope<Hiker>>(){});
     }
 
+    public Hiker login(LoginInput input){
+        var resp = given().spec(this.spec).body(input)
+                .when().post("/api/auth/login");
+        return Http.unwrap(resp, new TypeRef<ApiEnvelope<Hiker>>(){});
+    }
+
+    public ResponseMessage verifyEmail(String token){
+        var resp = given().spec(this.spec).body(Map.of("token", token))
+                .when().post("/api/auth/verify-email");
+        return Http.unwrap(resp, new TypeRef<ApiEnvelope<ResponseMessage>>() {});
+    }
+
+    public Hiker me(){
+        var resp = given().spec(this.spec)
+                .when().get("/api/auth/me");
+        return Http.unwrap(resp, new TypeRef<ApiEnvelope<Hiker>>(){});
+    }
 
 }

@@ -70,4 +70,8 @@ public final class Types {
     ){
     }
 
+    public record LoginInput(String email, String password){}
+
+    public record ResponseMessage(String message){}
+
 }
