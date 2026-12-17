@@ -7,18 +7,11 @@ import org.testng.annotations.Test;
 
 import static org.testng.Assert.*;
 
-public class ActorTest {
-    private static final String API_URL = Config.apiUrl();
-    private Db db;
-
-    @BeforeClass
-    public void setup(){
-        db = new Db(Config.dbURL());
-    }
+public class ActorTest extends BaseApiTest {
 
     @Test
     public void verifiedActorIsLoggedIn(){
-        var actor = Actor.create(db);
+        var actor = createActor();
         var me = actor.auth().me();
         assertNotNull(me.id());
         assertEquals(me.email(), actor.hiker().email());
@@ -26,8 +19,8 @@ public class ActorTest {
 
     @Test
     public void twoActorHaveSeparateSessions(){
-        var actor1 = Actor.create(db);
-        var actor2 = Actor.create(db);
+        var actor1 = createActor();
+        var actor2 = createActor();
         assertNotEquals(actor1.hiker().email(), actor2.hiker().email());
         var me1 = actor1.auth().me();
         var me2 = actor2.auth().me();
@@ -38,7 +31,7 @@ public class ActorTest {
 
     @Test
     public void unverifiedActorIsNotLoggedIn(){
-        var actor = Actor.create(db, false);
+        var actor =createActor(false);
         var err =  expectThrows(ApiError.class, () -> actor.auth().me());
         assertEquals(err.httpStatus(), 401);
     }
