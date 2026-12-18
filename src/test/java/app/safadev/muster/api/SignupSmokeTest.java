@@ -1,5 +1,6 @@
 package app.safadev.muster.api;
 
+import app.safadev.muster.api.clients.AuthApi;
 import app.safadev.muster.data.Identities;
 import io.restassured.builder.RequestSpecBuilder;
 import org.testng.Assert;

@@ -1,9 +1,7 @@
-package app.safadev.muster.api;
+package app.safadev.muster.api.clients;
 
-import app.safadev.muster.core.Config;
-import app.safadev.muster.data.Db;
+import app.safadev.muster.api.BaseApiTest;
 import app.safadev.muster.data.OutingBuilder;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import static org.testng.Assert.assertEquals;

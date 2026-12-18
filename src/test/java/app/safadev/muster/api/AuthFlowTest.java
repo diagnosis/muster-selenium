@@ -1,12 +1,12 @@
 package app.safadev.muster.api;
 
+import app.safadev.muster.api.clients.AuthApi;
 import app.safadev.muster.data.Db;
 import app.safadev.muster.data.Identities;
 import io.github.cdimascio.dotenv.Dotenv;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.cookie.CookieFilter;
 import io.restassured.http.ContentType;
-import org.checkerframework.checker.units.qual.A;
 import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;

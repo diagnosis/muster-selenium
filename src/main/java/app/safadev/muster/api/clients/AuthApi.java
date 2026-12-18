@@ -1,8 +1,7 @@
-package app.safadev.muster.api;
+package app.safadev.muster.api.clients;
 
-import io.restassured.builder.RequestSpecBuilder;
+import app.safadev.muster.api.Http;
 import io.restassured.common.mapper.TypeRef;
-import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import app.safadev.muster.api.Types.*;
 
@@ -38,6 +37,12 @@ public class AuthApi {
         var resp = given().spec(this.spec)
                 .when().get("/api/auth/me");
         return Http.unwrap(resp, new TypeRef<ApiEnvelope<Hiker>>(){});
+    }
+
+    public Hiker updateProfile(UpdateProfileInput input){
+        var resp = given().spec(this.spec).body(input)
+                .when().patch("/api/me/profile");
+        return Http.unwrap(resp, new TypeRef<ApiEnvelope<Hiker>>() {});
     }
 
 }
