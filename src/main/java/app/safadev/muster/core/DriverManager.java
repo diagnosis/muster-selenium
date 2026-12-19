@@ -6,28 +6,30 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class DriverManager {
-    private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
+    private static final ThreadLocal<Map<String, WebDriver>> SESSIONS = ThreadLocal.withInitial(HashMap::new);
+    private static final ThreadLocal<String> CURRENT = ThreadLocal.withInitial(() -> "default");
 
     private DriverManager() {
     }
 
     public static WebDriver get() {
-        var current = DRIVER.get();
-        if (current == null) {
-            current = create();
-            DRIVER.set(current);
-        }
-        return current;
+        return SESSIONS.get().computeIfAbsent(CURRENT.get(), name -> create());
     }
 
-    public static void quit() {
-        WebDriver driver = DRIVER.get();
-        ;
-        if (driver != null) {
+    public static void switchTo(String name) {
+        CURRENT.set(name);
+    }
+
+    public static void quitAll() {
+        for (WebDriver driver : SESSIONS.get().values()) {
             driver.quit();
-            DRIVER.remove();
         }
+        CURRENT.remove();
+        SESSIONS.remove();
     }
 
     public static WebDriver create() {

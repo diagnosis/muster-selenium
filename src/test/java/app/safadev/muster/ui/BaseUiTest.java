@@ -19,8 +19,13 @@ public class BaseUiTest extends BaseApiTest {
         }
     }
 
+    protected void loginAs(String session, Actor actor){
+      DriverManager.switchTo(session);
+      loginAs(actor);
+    }
+
     @AfterMethod(alwaysRun = true)
     public void closeBrowser() {
-        DriverManager.quit();
+        DriverManager.quitAll();
     }
 }
