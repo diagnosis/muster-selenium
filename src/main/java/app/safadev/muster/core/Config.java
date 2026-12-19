@@ -13,10 +13,17 @@ public final class Config {
         return ENV.get("API_URL", "http://localhost:8088");
     }
 
-    public static String dbURL(){
-      if(ENV.get("DATABASE_URL").isEmpty()){
-          throw new IllegalStateException("DATABASE_URL is not set");
-      }
-      return ENV.get("DATABASE_URL");
+    public static String dbURL() {
+        String url = ENV.get("DATABASE_URL");
+        if (url == null || url.isBlank()) {
+            throw new IllegalStateException("DATABASE_URL is not set");
+        }
+        return url;
     }
+
+    public static String baseUrl(){return ENV.get("BASE_URL", "http://localhost:5173");}
+
+    public static Browser browser(){return Browser.valueOf(ENV.get("BROWSER", "chrome").toUpperCase());}
+
+    public static boolean headless(){return Boolean.parseBoolean(ENV.get("HEADLESS", "false"));}
 }
