@@ -7,16 +7,18 @@ import io.github.cdimascio.dotenv.Dotenv;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.cookie.CookieFilter;
 import io.restassured.http.ContentType;
-import org.testng.Assert;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
 
 public class AuthFlowTest {
     private Db db;
     private AuthApi auth;
 
-    @BeforeClass
-    public void setup(){
+    @BeforeEach
+    public void setup() {
         String dbUrl = Dotenv.configure().ignoreIfMissing().load().get("DATABASE_URL");
         var spec = new RequestSpecBuilder()
                 .setBaseUri("http://localhost:8088")
@@ -28,17 +30,17 @@ public class AuthFlowTest {
     }
 
     @Test
-    public void verifiedHikerCanLogIn(){
+    public void verifiedHikerCanLogIn() {
         var input = Identities.unique();
         var hiker = auth.signup(input);
-        Assert.assertNull(hiker.verifiedAt());
+        assertNull(hiker.verifiedAt());
         var tok = db.mintEmailVerification(hiker.id());
         var responseMessage = auth.verifyEmail(tok);
-        Assert.assertEquals(responseMessage.message(), "Email is verified");
+        assertEquals("Email is verified", responseMessage.message());
         hiker = auth.login(new Types.LoginInput(input.email(), input.password()));
-        Assert.assertNotNull(hiker.verifiedAt());
+        assertNotNull(hiker.verifiedAt());
         var me = auth.me();
-        Assert.assertEquals(me.email(), input.email());
+        assertEquals(me.email(), input.email());
     }
 
 }

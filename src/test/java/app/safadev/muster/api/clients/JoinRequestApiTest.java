@@ -3,14 +3,16 @@ package app.safadev.muster.api.clients;
 import app.safadev.muster.api.ApiError;
 import app.safadev.muster.api.BaseApiTest;
 import app.safadev.muster.api.Types;
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.testng.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 
 public class JoinRequestApiTest extends BaseApiTest {
 
     @Test
-    public void hikerRequestsToJoin(){
+    public void hikerRequestsToJoin() {
         var host = createActor();
         var hiker = createActor();
         var outing = host.outings().create();
@@ -18,23 +20,23 @@ public class JoinRequestApiTest extends BaseApiTest {
         var request = hiker.joinRequests().create(outing.id());
 
         assertEquals(request.hikerId(), hiker.hiker().id());
-        assertEquals(request.status(), Types.RequestStatus.REQUESTED);
-        assertEquals(request.role(), Types.HikerRole.RIDER);
+        assertEquals(Types.RequestStatus.REQUESTED, request.status());
+        assertEquals(Types.HikerRole.RIDER, request.role());
     }
 
     @Test
-    public void hostAcceptsARequest(){
+    public void hostAcceptsARequest() {
         var host = createActor();
         var hiker = createActor();
         var outing = host.outings().create();
 
         var request = hiker.joinRequests().create(outing.id());
         var message = host.joinRequests().accept(request.id());
-        assertEquals(message.message(), "join request accepted successfully");
+        assertEquals("join request accepted successfully", message.message());
     }
 
     @Test
-    public void onlyHostCanAcceptARequest(){
+    public void onlyHostCanAcceptARequest() {
         var host = createActor();
         var hiker = createActor();
         var member = createActor();
@@ -44,7 +46,7 @@ public class JoinRequestApiTest extends BaseApiTest {
         host.joinRequests().accept(memberReq.id());
 
         var request = hiker.joinRequests().create(outing.id());
-        var err = expectThrows(ApiError.class, ()-> member.joinRequests().accept(request.id()));
+        var err = assertThrows(ApiError.class, () -> member.joinRequests().accept(request.id()));
         assertEquals(err.httpStatus(), 403);
     }
 

@@ -3,14 +3,15 @@ package app.safadev.muster.api.clients;
 import app.safadev.muster.api.BaseApiTest;
 import app.safadev.muster.api.Types;
 import app.safadev.muster.data.OutingBuilder;
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.testng.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 
 public class ConversationApiTest extends BaseApiTest {
 
     @Test
-    public void memberMessageReachesTheOutingChat(){
+    public void memberMessageReachesTheOutingChat() {
         var host = createActor();
         var hiker = createActor();
 
@@ -20,11 +21,11 @@ public class ConversationApiTest extends BaseApiTest {
 
         hiker.conversations().post(outing.conversationId(), new Types.MessageInput("hello, test"));
         var messages = host.conversations().listMessages(outing.conversationId());
-        assertEquals(messages.messages().get(0).body(), "hello, test");
+        assertEquals("hello, test", messages.messages().get(0).body());
     }
 
     @Test
-    public void dmStartsAsPending(){
+    public void dmStartsAsPending() {
         var host = createActor();
         var hiker = createActor();
 
@@ -33,11 +34,11 @@ public class ConversationApiTest extends BaseApiTest {
         host.joinRequests().accept(joinRequest.id());
 
         Types.ConversationResponse conv = host.conversations().startDM(hiker.hiker().id());
-        assertEquals(conv.dmStatus(), Types.DMStatus.PENDING);
+        assertEquals(Types.DMStatus.PENDING, conv.dmStatus());
         hiker.conversations().acceptDM(conv.id());
 
         Types.DMStatus status = host.conversations().get(conv.id()).dmStatus();
-        assertEquals(status, Types.DMStatus.ACCEPTED);
+        assertEquals(Types.DMStatus.ACCEPTED, status);
     }
 
 }

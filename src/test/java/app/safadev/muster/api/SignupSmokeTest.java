@@ -1,21 +1,21 @@
 package app.safadev.muster.api;
 
+import app.safadev.muster.api.Types.Hiker;
 import app.safadev.muster.api.clients.AuthApi;
 import app.safadev.muster.data.Identities;
 import io.restassured.builder.RequestSpecBuilder;
-import org.testng.Assert;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Test;
 import io.restassured.http.ContentType;
-import app.safadev.muster.api.Types.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.*;
 
 
 public class SignupSmokeTest {
     private AuthApi auth;
 
-    @BeforeClass
-    public void setUp(){
+    @BeforeEach
+    public void setUp() {
         var spec = new RequestSpecBuilder()
                 .setBaseUri("http://localhost:8088")
                 .setContentType(ContentType.JSON)
@@ -24,23 +24,23 @@ public class SignupSmokeTest {
     }
 
     @Test
-    public void signupReturnsSomething(){
+    public void signupReturnsSomething() {
         var input = Identities.unique();
 
         Hiker hiker = auth.signup(input);
-        Assert.assertEquals(hiker.email(), input.email());
-        Assert.assertEquals(hiker.name(), input.name());
-        Assert.assertNotNull(hiker.id());
-        Assert.assertNull(hiker.verifiedAt());
+        assertEquals(hiker.email(), input.email());
+        assertEquals(hiker.name(), input.name());
+        assertNotNull(hiker.id());
+        assertNull(hiker.verifiedAt());
     }
 
     @Test
-    public void signupReturnsError(){
+    public void signupReturnsError() {
         var input = Identities.unique().withPassword("short");
-        var err = Assert.expectThrows(ApiError.class, ()->auth.signup(input));
-        Assert.assertEquals(err.httpStatus(), 400);
-        Assert.assertEquals(err.apiErrorDetails().message(), "validation failed");
-        Assert.assertEquals(err.apiErrorDetails().details().get("password"), "Password must be at least 8 characters");
+        var err = assertThrows(ApiError.class, () -> auth.signup(input));
+        assertEquals(400, err.httpStatus());
+        assertEquals("validation failed", err.apiErrorDetails().message());
+        assertEquals("Password must be at least 8 characters", err.apiErrorDetails().details().get("password"));
     }
 
 }

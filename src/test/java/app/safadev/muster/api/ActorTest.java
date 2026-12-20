@@ -1,16 +1,14 @@
 package app.safadev.muster.api;
 
-import app.safadev.muster.core.Config;
-import app.safadev.muster.data.Db;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Test;
 
-import static org.testng.Assert.*;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ActorTest extends BaseApiTest {
 
     @Test
-    public void verifiedActorIsLoggedIn(){
+    public void verifiedActorIsLoggedIn() {
         var actor = createActor();
         var me = actor.auth().me();
         assertNotNull(me.id());
@@ -18,7 +16,7 @@ public class ActorTest extends BaseApiTest {
     }
 
     @Test
-    public void twoActorHaveSeparateSessions(){
+    public void twoActorHaveSeparateSessions() {
         var actor1 = createActor();
         var actor2 = createActor();
         assertNotEquals(actor1.hiker().email(), actor2.hiker().email());
@@ -30,9 +28,9 @@ public class ActorTest extends BaseApiTest {
     }
 
     @Test
-    public void unverifiedActorIsNotLoggedIn(){
-        var actor =createActor(false);
-        var err =  expectThrows(ApiError.class, () -> actor.auth().me());
-        assertEquals(err.httpStatus(), 401);
+    public void unverifiedActorIsNotLoggedIn() {
+        var actor = createActor(false);
+        var err = assertThrows(ApiError.class, () -> actor.auth().me());
+        assertEquals(401, err.httpStatus());
     }
 }

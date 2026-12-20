@@ -1,9 +1,10 @@
-package app.safadev.muster.ui.pages;
+package app.safadev.muster.ui;
 
-import app.safadev.muster.ui.BaseUiTest;
-import org.testng.annotations.Test;
+import app.safadev.muster.ui.pages.OutingDetailsPage;
+import org.junit.jupiter.api.Test;
 
-import static org.testng.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 
 public class OutingDetailsUiTest extends BaseUiTest {
 
