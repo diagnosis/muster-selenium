@@ -45,5 +45,17 @@ public class PageSteps {
         Assertions.assertEquals(world.actor.hiker().name(), text);
     }
 
+    @When("I open the {string} page for that outing")
+    public void i_open_the_page_for_that_outing(String pageName) {
+        world.current = PageRegistry.page(pageName);
+        world.current.open(world.outing.id());
+    }
+
+    @Then("{string} should show the outing's title")
+    public void should_show_the_outing_s_title(String field) {
+        var title = world.current.element(field).text();
+        Assertions.assertEquals(world.outing.title(), title);
+    }
+
 
 }

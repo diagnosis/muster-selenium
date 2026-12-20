@@ -3,6 +3,7 @@ package app.safadev.muster.ui.pages;
 import app.safadev.muster.core.ui.*;
 
 @Path("/outings/{id}")
+@Alias("Outing details")
 public class OutingDetailsPage extends Page {
 
     @Alias("Title")
