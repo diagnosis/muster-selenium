@@ -1,10 +1,8 @@
 package app.safadev.muster.ui.pages;
 
-import app.safadev.muster.core.ui.Alias;
-import app.safadev.muster.core.ui.Element;
-import app.safadev.muster.core.ui.FindBy;
-import app.safadev.muster.core.ui.Page;
+import app.safadev.muster.core.ui.*;
 
+@Path("/outings/{id}")
 public class OutingDetailsPage extends Page {
 
     @Alias("Title")
@@ -19,19 +17,19 @@ public class OutingDetailsPage extends Page {
     @FindBy(testId = "outing-meet")
     private Element meetingPoint;
 
-    public void open(String outingId){
-        super.open("/outings/"+outingId);
+    public void open(String outingId) {
+        super.open(outingId);
     }
 
-    public String title(){
+    public String title() {
         return title.text();
     }
 
-    public String destination(){
+    public String destination() {
         return destination.text();
     }
 
-    public String meetingPoint(){
+    public String meetingPoint() {
         return meetingPoint.text();
     }
 }

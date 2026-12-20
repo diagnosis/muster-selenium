@@ -1,11 +1,9 @@
 package app.safadev.muster.ui.pages;
 
 import app.safadev.muster.api.Types;
-import app.safadev.muster.core.ui.Alias;
-import app.safadev.muster.core.ui.Element;
-import app.safadev.muster.core.ui.FindBy;
-import app.safadev.muster.core.ui.Page;
+import app.safadev.muster.core.ui.*;
 
+@Path("/login")
 @Alias("Login")
 public class LoginPage extends Page {
 
@@ -26,7 +24,7 @@ public class LoginPage extends Page {
     private Element alert;
 
     public void open() {
-        open("/login");
+        super.open();
     }
 
     public void loginWith(Types.LoginInput input) {

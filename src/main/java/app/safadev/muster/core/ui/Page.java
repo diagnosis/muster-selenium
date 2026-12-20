@@ -28,7 +28,19 @@ public abstract class Page {
         return found;
     }
 
-    protected void open(String path) {
-        DriverManager.get().get(Config.baseUrl() + path);
+    public void open(String... args) {
+        Path path = this.getClass().getAnnotation(Path.class);
+        if (path == null) {
+            throw new IllegalStateException(getClass().getSimpleName() + " has no @Path, so it cannot be opened");
+        }
+        String pathVal = path.value();
+        for (String arg : args) {
+            pathVal = pathVal.replaceFirst("\\{[^}]+}", arg);
+        }
+        if (pathVal.contains("{")) {
+            throw new IllegalArgumentException(getClass().getSimpleName() + " path '" + path.value()
+                    + "' needs more values than the " + args.length + " given");
+        }
+        DriverManager.get().get(Config.baseUrl() + pathVal);
     }
 }
