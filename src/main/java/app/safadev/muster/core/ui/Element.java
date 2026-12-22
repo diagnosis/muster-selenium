@@ -1,5 +1,6 @@
 package app.safadev.muster.core.ui;
 
+import app.safadev.muster.core.Config;
 import app.safadev.muster.core.DriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -50,7 +51,7 @@ public class Element {
     }
 
     private WebDriverWait waiting(String action) {
-        var wait = new WebDriverWait(DriverManager.get(), Duration.ofSeconds(10));
+        var wait = new WebDriverWait(DriverManager.get(), Duration.ofSeconds(Config.timeOutSeconds()));
         wait.withMessage(() -> "Timed out trying to " + action + " '" + name + "' (" + locator + ")");
         return wait;
     }

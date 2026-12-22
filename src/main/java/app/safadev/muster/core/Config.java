@@ -32,6 +32,10 @@ public final class Config {
         return Boolean.parseBoolean(ENV.get("HEADLESS", "false"));
     }
 
+    public static int timeOutSeconds(){
+        return Integer.parseInt(ENV.get("TIMEOUT_SECONDS", "10"));
+    }
+
     public static String pagesPackage() {
         return ENV.get("PAGES_PACKAGE", "app.safadev.muster.ui.pages");
     }
