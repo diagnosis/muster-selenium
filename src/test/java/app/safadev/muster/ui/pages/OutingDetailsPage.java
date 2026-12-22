@@ -46,6 +46,10 @@ public class OutingDetailsPage extends Page {
     @FindBy(xpath = "//button[normalize-space()='Accept']")
     private Element accept;
 
+    @Alias("Decline")
+    @FindBy(xpath = "//button[normalize-space()='Decline']")
+    private Element decline;
+
     public void open(String outingId) {
         super.open(outingId);
     }

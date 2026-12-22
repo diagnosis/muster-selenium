@@ -4,7 +4,6 @@ import app.safadev.muster.core.ui.PageRegistry;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.junit.jupiter.api.Assertions;
 
 public class PageSteps {
     private final World world;
@@ -31,7 +30,7 @@ public class PageSteps {
 
     @Then("{string} should show {string}")
     public void should_show(String field, String text) {
-        Assertions.assertEquals(text, world.current.element(field).text());
+        world.current.element(field).shouldShow(text);
     }
 
     @When("I look at the {string}")
@@ -41,8 +40,7 @@ public class PageSteps {
 
     @Then("{string} should show the hiker's name")
     public void should_show_the_hiker_s_name(String field) {
-        var text = world.current.element(field).text();
-        Assertions.assertEquals(world.actor.hiker().name(), text);
+        world.current.element(field).shouldShow(world.actor.hiker().name());
     }
 
     @When("I open the {string} page for that outing")
