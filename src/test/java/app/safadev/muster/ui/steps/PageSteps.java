@@ -4,6 +4,11 @@ import app.safadev.muster.core.ui.PageRegistry;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.Keys;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 public class PageSteps {
     private final World world;
@@ -89,6 +94,14 @@ public class PageSteps {
     @Then("{string} should be visible")
     public void should_be_visible(String field) {
         world.current.element(field).shouldBeVisible();
+    }
+
+    @When("I type a time {int} days from now into {string}")
+    public void i_type_a_time_days_from_now_into(int days, String field) {
+        var when = LocalDateTime.now().plusDays(days).withHour(9).withMinute(0);
+        var date = when.format(DateTimeFormatter.ofPattern("MMddyyyy", Locale.US));
+        var time = when.format(DateTimeFormatter.ofPattern("hhmma", Locale.US));
+        world.current.element(field).type(date + Keys.TAB + time);
     }
 
 }
