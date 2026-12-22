@@ -66,4 +66,29 @@ public class PageSteps {
         world.current.elements(listAlias).waitUntilAnyContains(member.hiker().name());
     }
 
+    @When("I type the hiker's email into {string}")
+    public void i_type_the_hiker_s_email_into(String fieldName) {
+        var email = world.actor.hiker().email();
+        var emailField = world.current.element(fieldName);
+        emailField.type(email);
+    }
+
+    @When("I type the hiker's password into {string}")
+    public void i_type_the_hiker_s_password_into(String fieldName) {
+        var password = world.actor.password();
+        var passwordField = world.current.element(fieldName);
+        passwordField.type(password);
+    }
+
+    @Then("{string} should include {string}")
+    public void should_include(String list, String item) {
+        var els = world.current.elements(list);
+        els.waitUntilAnyContains(item);
+    }
+
+    @Then("{string} should be visible")
+    public void should_be_visible(String field) {
+        world.current.element(field).shouldBeVisible();
+    }
+
 }

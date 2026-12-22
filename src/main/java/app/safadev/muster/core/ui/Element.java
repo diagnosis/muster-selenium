@@ -45,6 +45,10 @@ public class Element {
                 .until(ExpectedConditions.textToBe(locator, expected));
     }
 
+    public void shouldBeVisible() {
+        waiting("see").until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
     private WebDriverWait waiting(String action) {
         var wait = new WebDriverWait(DriverManager.get(), Duration.ofSeconds(10));
         wait.withMessage(() -> "Timed out trying to " + action + " '" + name + "' (" + locator + ")");

@@ -42,3 +42,15 @@ Feature: Join requests
     And I switch to "member"
     And I open the "Outing details" page for that outing
     Then "Slot message" should show "The host declined this request."
+
+  Scenario: Latecomer sees the outing is full
+    Given a verified hiker "host" is logged in
+    And the hiker has created an outing with:
+      | max_size   | 2 |
+      | host_seats | 2 |
+    And a verified hiker "member" is logged in
+    And "member" has requested to join as a rider
+    And "host" has accepted the request of "member"
+    And a verified hiker "latecomer" is logged in
+    When I open the "Outing details" page for that outing
+    Then "Full warning" should be visible

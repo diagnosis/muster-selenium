@@ -9,3 +9,9 @@ Feature: Header
     Given I open the "Login" page
     When I look at the "Header"
     Then "Log in" should show "Log in"
+
+  Scenario: Hiker logs out
+    Given a verified hiker is logged in
+    When I look at the "Header"
+    And I click "Log out"
+    Then "Log in" should show "Log in"

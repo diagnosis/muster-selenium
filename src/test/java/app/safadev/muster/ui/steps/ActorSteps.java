@@ -10,6 +10,7 @@ import app.safadev.muster.data.OutingBuilder;
 import app.safadev.muster.ui.Sessions;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
+import io.cucumber.java.en_old.Ac;
 
 import java.util.Map;
 
@@ -26,6 +27,10 @@ public class ActorSteps {
         Actor actor = Actor.create(DB);
         Sessions.loginAs(actor);
         world.actor = actor;
+    }
+    @Given("a verified hiker exists")
+    public void a_verified_hiker_exists() {
+        world.actor = Actor.create(DB);
     }
 
     @Given("the hiker has created an outing")
@@ -77,6 +82,7 @@ public class ActorSteps {
         world.actor = found;
         DriverManager.switchTo(name);
     }
+
 }
 
 

@@ -50,6 +50,22 @@ public class OutingDetailsPage extends Page {
     @FindBy(xpath = "//button[normalize-space()='Decline']")
     private Element decline;
 
+    @Alias("Comment box")
+    @FindBy(css = "form[aria-label='Add Comment'] textarea")
+    private Element commentBox;
+
+    @Alias("Post comment")
+    @FindBy(css = "form[aria-label='Add Comment'] button[type='submit']")
+    private Element postComment;
+
+    @Alias("Comments")
+    @FindBy(testId = "comment-body")
+    private Elements comments;
+
+    @Alias("Full warning")
+    @FindBy(testId = "slot-full-warning")
+    private Element fullWarning;
+
     public void open(String outingId) {
         super.open(outingId);
     }
