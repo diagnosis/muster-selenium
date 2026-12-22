@@ -53,15 +53,13 @@ public class PageSteps {
 
     @Then("{string} should show the outing's title")
     public void should_show_the_outing_s_title(String field) {
-        var title = world.current.element(field).text();
-        Assertions.assertEquals(world.outing.title(), title);
+        world.current.element(field).shouldShow(world.outing.title());
     }
 
     @Then("{string} should include the hiker's name")
     public void should_include_the_hiker_s_name(String list) {
-        var members = world.current.elements(list).texts();
-        boolean found = members.stream().anyMatch(row -> row.contains(world.actor.hiker().name()));
-        Assertions.assertTrue(found);
+        var name = world.actor.hiker().name();
+        world.current.elements(list).waitUntilAnyContains(name);
     }
 
     @Then("{string} should include the hiker {string}")

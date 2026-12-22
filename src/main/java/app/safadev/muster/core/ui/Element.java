@@ -40,6 +40,11 @@ public class Element {
         waiting("see disappear").until(ExpectedConditions.invisibilityOfElementLocated(this.locator));
     }
 
+    public void shouldShow(String expected) {
+        waiting("see '" + expected + "' in")
+                .until(ExpectedConditions.textToBe(locator, expected));
+    }
+
     private WebDriverWait waiting(String action) {
         var wait = new WebDriverWait(DriverManager.get(), Duration.ofSeconds(10));
         wait.withMessage(() -> "Timed out trying to " + action + " '" + name + "' (" + locator + ")");

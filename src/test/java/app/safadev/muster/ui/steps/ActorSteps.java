@@ -57,6 +57,9 @@ public class ActorSteps {
 
     @Given("a verified hiker {string} is logged in")
     public void a_verified_hiker_is_logged_in(String name) {
+        if (world.actors.containsKey(name)) {
+            throw new IllegalArgumentException("A hiker labelled '" + name + "' already exists in this scenario");
+        }
         DriverManager.switchTo(name);
         Actor actor = Actor.create(DB);
         Sessions.loginAs(actor);
