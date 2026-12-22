@@ -28,7 +28,7 @@ public class Elements {
         return els.stream().map(WebElement::getText).toList();
     }
 
-    public void waitUntilAnyContains(String text) {
+    public void shouldContain(String text) {
         waiting("find '" + text + "' in")
                 .ignoring(StaleElementReferenceException.class)
                 .until(driver -> driver.findElements(locator).stream()

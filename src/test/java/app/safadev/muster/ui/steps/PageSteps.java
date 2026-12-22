@@ -57,13 +57,13 @@ public class PageSteps {
     @Then("{string} should include the hiker's name")
     public void should_include_the_hiker_s_name(String list) {
         var name = world.actor.hiker().name();
-        world.current.elements(list).waitUntilAnyContains(name);
+        world.current.elements(list).shouldContain(name);
     }
 
     @Then("{string} should include the hiker {string}")
     public void should_include_the_hiker(String listAlias, String label) {
         var member = world.actors.get(label);
-        world.current.elements(listAlias).waitUntilAnyContains(member.hiker().name());
+        world.current.elements(listAlias).shouldContain(member.hiker().name());
     }
 
     @When("I type the hiker's email into {string}")
@@ -83,7 +83,7 @@ public class PageSteps {
     @Then("{string} should include {string}")
     public void should_include(String list, String item) {
         var els = world.current.elements(list);
-        els.waitUntilAnyContains(item);
+        els.shouldContain(item);
     }
 
     @Then("{string} should be visible")
