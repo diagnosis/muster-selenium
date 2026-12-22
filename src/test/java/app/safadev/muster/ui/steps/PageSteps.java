@@ -57,5 +57,17 @@ public class PageSteps {
         Assertions.assertEquals(world.outing.title(), title);
     }
 
+    @Then("{string} should include the hiker's name")
+    public void should_include_the_hiker_s_name(String list) {
+        var members = world.current.elements(list).texts();
+        boolean found = members.stream().anyMatch(row -> row.contains(world.actor.hiker().name()));
+        Assertions.assertTrue(found);
+    }
+
+    @Then("{string} should include the hiker {string}")
+    public void should_include_the_hiker(String listAlias, String label) {
+        var member = world.actors.get(label);
+        world.current.elements(listAlias).waitUntilAnyContains(member.hiker().name());
+    }
 
 }

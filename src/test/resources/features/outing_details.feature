@@ -16,3 +16,9 @@ Feature: Outing details
       | destination | Rattlesnake Ledge |
     When I open the "Outing details" page for that outing
     Then "Destination" should show "Rattlesnake Ledge"
+
+  Scenario: Organizer is listed as a member
+    Given a verified hiker is logged in
+    And the hiker has created an outing
+    When I open the "Outing details" page for that outing
+    Then "Who's going" should include the hiker's name

@@ -8,22 +8,37 @@ import java.util.Map;
 
 public abstract class Page {
 
-    private final Map<String, Element> elements = new HashMap<>();
+    private final Map<String, Element> elementMap = new HashMap<>();
+    private final Map<String, Elements> elementsMap = new HashMap<>();
 
     protected Page() {
         PageFactory.init(this);
     }
 
     void register(String alias, Element element) {
-        elements.put(alias, element);
+        elementMap.put(alias, element);
+    }
+
+    void register(String alias, Elements elements) {
+        elementsMap.put(alias, elements);
     }
 
     public Element element(String alias) {
-        Element found = elements.get(alias);
+        Element found = elementMap.get(alias);
         if (found == null) {
             throw new IllegalArgumentException(
                     "No element '" + alias + "' on " + getClass().getSimpleName()
-                            + ". Known: " + elements.keySet());
+                            + ". Known: " + elementMap.keySet());
+        }
+        return found;
+    }
+
+    public Elements elements(String alias) {
+        Elements found = elementsMap.get(alias);
+        if (found == null) {
+            throw new IllegalArgumentException(
+                    "No elements '" + alias + "' on " + getClass().getSimpleName()
+                            + ". Known: " + elementsMap.keySet());
         }
         return found;
     }

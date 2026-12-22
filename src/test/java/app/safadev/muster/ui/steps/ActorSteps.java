@@ -4,10 +4,12 @@ import app.safadev.muster.api.Actor;
 import app.safadev.muster.api.Types.Difficulty;
 import app.safadev.muster.api.Types.Pace;
 import app.safadev.muster.core.Config;
+import app.safadev.muster.core.DriverManager;
 import app.safadev.muster.data.Db;
 import app.safadev.muster.data.OutingBuilder;
 import app.safadev.muster.ui.Sessions;
 import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
 
 import java.util.Map;
 
@@ -52,4 +54,26 @@ public class ActorSteps {
         }
         world.outing = world.actor.outings().create(builder.build());
     }
+
+    @Given("a verified hiker {string} is logged in")
+    public void a_verified_hiker_is_logged_in(String name) {
+        DriverManager.switchTo(name);
+        Actor actor = Actor.create(DB);
+        Sessions.loginAs(actor);
+        world.actors.put(name, actor);
+        world.actor = actor;
+    }
+
+    @When("I switch to {string}")
+    public void i_switch_to(String name) {
+        Actor found = world.actors.get(name);
+        if (found == null) {
+            throw new IllegalArgumentException(
+                    "No hiker labelled '" + name + "' in this scenario. Known: " + world.actors.keySet());
+        }
+        world.actor = found;
+        DriverManager.switchTo(name);
+    }
 }
+
+
